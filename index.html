@@ -102,6 +102,7 @@
                 </p>
 <div class="flex flex-col sm:flex-row gap-4">
 <a aria-label="Richiedi un preventivo per tinteggiatura a Padova" class="btn-primary text-base" href="#contatti">Richiedi Preventivo</a>
+<a class="text-sm font-bold text-slate-700 hover:underline" href="https://wa.me/393513208720?text=Ciao%2C%20vorrei%20un%20preventivo%20a%20Padova.%0AComune%20o%20quartiere%3A%20%0ATipo%20di%20lavoro%3A%20" rel="noopener" target="_blank">WhatsApp: invia il comune e due foto</a>
 <a aria-label="Esplora i nostri servizi di imbiancatura e verniciatura" class="btn-outline text-base" href="#servizi">Esplora i Servizi</a>
 </div>
 <div class="mt-12 flex items-center gap-6 text-sm text-slate-500 font-medium">
@@ -290,7 +291,7 @@ Essenziale" style="--tone:#f4f1e8;--angle:32deg"></span><span class="st-fan-capt
 </div>
 <div>
 <p class="text-xs font-bold uppercase tracking-wider text-sage-600 mb-1">WhatsApp</p>
-<a class="text-xl font-bold text-slate-900 hover:text-sage-600 transition-colors" href="https://wa.me/+393513208720/?text=Ciao,%20vorrei%20informazioni%20per%20un%20preventivo%20di%20tinteggiatura%20a%20Padova" rel="noopener" target="_blank">Invia un Messaggio</a>
+<a class="text-xl font-bold text-slate-900 hover:text-sage-600 transition-colors" href="https://wa.me/393513208720?text=Ciao%2C%20vorrei%20un%20preventivo%20a%20Padova.%0AComune%20o%20quartiere%3A%20%0ATipo%20di%20lavoro%3A%20" rel="noopener" target="_blank">Invia un Messaggio</a>
 </div>
 </div>
 <div class="flex items-center space-x-6 border-b border-slate-100 pb-6">
@@ -317,58 +318,43 @@ Essenziale" style="--tone:#f4f1e8;--angle:32deg"></span><span class="st-fan-capt
 <div class="fade-in mt-4 lg:mt-0">
 <div class="card-technical rounded-sm p-8 md:p-12 text-slate-900 bg-white">
 <h3 class="text-xl font-bold mb-8 text-slate-900 border-b border-slate-200 pb-4">Modulo di Richiesta Preventivo</h3>
-<form class="space-y-6" onsubmit="handleFormSubmit(event)">
+<form class="space-y-6" method="post" data-preventivo-endpoint="https://preventivi-imbianchini.simone-murari3.workers.dev" data-preventivo-page="/">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Nome</label>
-<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="f-nome" required="" type="text"/>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="f-nome">Nome</label>
+<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="f-nome" name="name" autocomplete="name" maxlength="90" required="" type="text"/>
 </div>
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Telefono</label>
-<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="f-telefono" required="" type="tel"/>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="f-telefono">Telefono</label>
+<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="f-telefono" name="phone" autocomplete="tel" maxlength="30" type="tel"/>
 </div>
 </div>
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Indirizzo Email</label>
-<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="f-email" required="" type="email"/>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="f-email">Indirizzo Email</label>
+<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="f-email" name="email" autocomplete="email" maxlength="254" type="email"/>
 </div>
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Comune o Quartiere di intervento</label>
-<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="f-zona" placeholder="Es: Padova Centro, Vigonza, Albignasego, etc." required="" type="text"/>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="f-zona">Comune o Quartiere di intervento</label>
+<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="f-zona" name="zone" autocomplete="address-level2" maxlength="100" placeholder="Es: Padova Centro, Vigonza, Albignasego, etc." required="" type="text"/>
 </div>
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Dettagli del lavoro</label>
-<textarea class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium resize-none" id="f-dettagli" placeholder="Es: Tinteggiatura soggiorno e due stanze da letto, stuccature pareti, etc..." required="" rows="3"></textarea>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="f-dettagli">Dettagli del lavoro</label>
+<textarea class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium resize-none" id="f-dettagli" name="message" maxlength="2500" placeholder="Es: Tinteggiatura soggiorno e due stanze da letto, stuccature pareti, etc..." required="" rows="3"></textarea>
 </div>
 <div class="flex items-start gap-3">
-<input class="mt-1 accent-sage-500" id="f-privacy" required="" type="checkbox"/>
+<input class="mt-1 accent-sage-500" id="f-privacy" name="privacy" required="" type="checkbox"/>
 <label class="text-xs text-slate-500 leading-normal" for="f-privacy">
                                     Acconsento al trattamento dei miei dati personali ai sensi della <a class="text-sage-600 hover:underline" href="privacy-policy/">Privacy Policy</a>.
                                 </label>
 </div>
-<button class="w-full btn-primary py-4 text-base tracking-wide uppercase" type="submit">Invia Richiesta via Email</button>
+<p class="text-xs text-slate-600">Per ricontattarti ci basta il telefono oppure l’email. La richiesta viene inoltrata via email.</p>
+<div data-preventivo-turnstile></div>
+<button class="w-full btn-primary py-4 text-base tracking-wide uppercase" type="submit" disabled>Invia richiesta</button>
+<p class="text-sm text-slate-700" role="status" aria-live="polite" data-preventivo-status></p>
+<p class="text-sm text-slate-700">Preferisci mandare le foto? <a class="underline" href="https://wa.me/393513208720?text=Ciao%2C%20vorrei%20un%20preventivo%20a%20Padova.%0AComune%20o%20quartiere%3A%20%0ATipo%20di%20lavoro%3A%20" target="_blank" rel="noopener">Scrivici su WhatsApp</a>.</p>
+<noscript><p>Per usare il modulo abilita JavaScript oppure scrivici su WhatsApp.</p></noscript>
 </form>
-<script>
-                            function handleFormSubmit(e) {
-                                e.preventDefault();
-                                
-                                // Track form submission anonymously
-                                if (typeof trackContact === 'function') {
-                                    trackContact('form');
-                                }
-
-                                const nome = document.getElementById('f-nome').value;
-                                const telefono = document.getElementById('f-telefono').value;
-                                const email = document.getElementById('f-email').value;
-                                const zona = document.getElementById('f-zona').value;
-                                const dettagli = document.getElementById('f-dettagli').value;
-                                
-                                const subject = encodeURIComponent(`Richiesta Preventivo Tinteggiatura Padova - ${nome}`);
-                                const body = encodeURIComponent(`NOME: ${nome}\nTELEFONO: ${telefono}\nEMAIL: ${email}\nCOMUNE/ZONA: ${zona}\n\nDETTAGLI LAVORO:\n${dettagli}`);
-                                
-                                window.location.href = `mailto:pdimbiancatura@gmail.com?subject=${subject}&body=${body}`;
-                            }
-                        </script>
+<script defer src="/js/preventivo-v2.js"></script>
 </div>
 </div>
 </div>

@@ -1,0 +1,14 @@
+{
+  "name": "preventivi-imbianchini",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    "ENABLED": "false",
+    "PADOVA_TO": "pdimbiancatura@gmail.com",
+    "TRENTO_TO": "imbiancaturetn@gmail.com"
+  },
+  "ratelimits": [
+    { "name": "FORM_RATE_LIMITER", "namespace_id": "781423", "simple": { "limit": 6, "period": 60 } }
+  ]
+}
