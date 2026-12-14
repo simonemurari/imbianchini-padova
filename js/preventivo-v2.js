@@ -57,6 +57,12 @@
                     form.reset();
                     lastRequest = null;
                     notice('Richiesta inviata. Ti risponderemo usando il recapito che hai indicato.');
+                    // Preserve the existing /stats bucket, but only count accepted live forms.
+                    // Preview/test origins cannot emit this event.
+                    if (['https://imbianchinipadova.it', 'https://imbianchinitrento.it'].includes(location.origin)
+                        && typeof trackContact === 'function') {
+                        try { trackContact('form'); } catch { /* Statistics cannot change the result. */ }
+                    }
                 } else if (data.code === 'challenge') {
                     notice('Verifica anti-spam scaduta. Riprova: i campi sono rimasti compilati.');
                 } else if (data.code === 'fields') {
