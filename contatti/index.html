@@ -81,7 +81,7 @@
 </div>
 <div>
 <p class="text-xs font-bold uppercase tracking-wider text-sage-600 mb-1">WhatsApp</p>
-<a class="text-xl font-bold text-slate-900 hover:text-sage-600 transition-colors" href="https://wa.me/+393513208720/?text=Ciao,%20vorrei%20informazioni%20per%20un%20preventivo%20di%20tinteggiatura%20a%20Padova" rel="noopener" target="_blank">Invia un messaggio</a>
+<a class="text-xl font-bold text-slate-900 hover:text-sage-600 transition-colors" href="https://wa.me/393513208720?text=Ciao%2C%20vorrei%20un%20preventivo%20a%20Padova.%0AComune%20o%20quartiere%3A%20%0ATipo%20di%20lavoro%3A%20" rel="noopener" target="_blank">Invia un messaggio</a>
 </div>
 </div>
 <div class="flex items-center space-x-6">
@@ -98,52 +98,43 @@
 <!-- Form -->
 <div class="bg-white p-8 md:p-12 card-technical rounded-sm" id="contatti-form">
 <h3 class="text-xl font-bold mb-8 text-slate-900 border-b border-slate-200 pb-4">Invia una Richiesta di Preventivo</h3>
-<form class="space-y-6" onsubmit="handleContactPageForm(event)">
+<form class="space-y-6" method="post" data-preventivo-endpoint="https://preventivi-imbianchini.simone-murari3.workers.dev" data-preventivo-page="/contatti/">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Nome</label>
-<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="fc-nome" required="" type="text"/>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="fc-nome">Nome</label>
+<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="fc-nome" name="name" autocomplete="name" maxlength="90" required="" type="text"/>
 </div>
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Telefono</label>
-<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="fc-telefono" required="" type="tel"/>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="fc-telefono">Telefono</label>
+<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="fc-telefono" name="phone" autocomplete="tel" maxlength="30" type="tel"/>
 </div>
 </div>
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Indirizzo Email</label>
-<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="fc-email" required="" type="email"/>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="fc-email">Indirizzo Email</label>
+<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="fc-email" name="email" autocomplete="email" maxlength="254" type="email"/>
 </div>
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Comune o Quartiere di intervento</label>
-<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="fc-zona" placeholder="Es: Padova Centro, Vigonza, Albignasego, etc." required="" type="text"/>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="fc-zona">Comune o Quartiere di intervento</label>
+<input class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium" id="fc-zona" name="zone" autocomplete="address-level2" maxlength="100" placeholder="Es: Padova Centro, Vigonza, Albignasego, etc." required="" type="text"/>
 </div>
 <div>
-<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2">Dettagli del lavoro</label>
-<textarea class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium resize-none" id="fc-dettagli" placeholder="Tinteggiatura soggiorno e camere, trattamento muffe..." required="" rows="3"></textarea>
+<label class="block text-xs font-bold tracking-wide text-slate-600 mb-2" for="fc-dettagli">Dettagli del lavoro</label>
+<textarea class="w-full bg-slate-50 border border-slate-200 rounded-sm px-4 py-3 focus:outline-none focus:border-sage-500 focus:bg-white transition-all text-sm font-medium resize-none" id="fc-dettagli" name="message" maxlength="2500" placeholder="Tinteggiatura soggiorno e camere, trattamento muffe..." required="" rows="3"></textarea>
 </div>
 <div class="flex items-start gap-3">
-<input class="mt-1 accent-sage-500" id="fc-privacy" required="" type="checkbox"/>
+<input class="mt-1 accent-sage-500" id="fc-privacy" name="privacy" required="" type="checkbox"/>
 <label class="text-xs text-slate-500 leading-normal" for="fc-privacy">
                             Acconsento al trattamento dei miei dati personali ai sensi della <a class="text-sage-600 hover:underline" href="/privacy-policy/">Privacy Policy</a>.
                         </label>
 </div>
-<button class="w-full btn-primary py-4 text-base tracking-wide uppercase" type="submit">Invia Richiesta</button>
+<p class="text-xs text-slate-600">Per ricontattarti ci basta il telefono oppure l’email. La richiesta viene inoltrata via email.</p>
+<div data-preventivo-turnstile></div>
+<button class="w-full btn-primary py-4 text-base tracking-wide uppercase" type="submit" disabled>Invia richiesta</button>
+<p class="text-sm text-slate-700" role="status" aria-live="polite" data-preventivo-status></p>
+<p class="text-sm text-slate-700">Preferisci mandare le foto? <a class="underline" href="https://wa.me/393513208720?text=Ciao%2C%20vorrei%20un%20preventivo%20a%20Padova.%0AComune%20o%20quartiere%3A%20%0ATipo%20di%20lavoro%3A%20" target="_blank" rel="noopener">Scrivici su WhatsApp</a>.</p>
+<noscript><p>Per usare il modulo abilita JavaScript oppure scrivici su WhatsApp.</p></noscript>
 </form>
-<script>
-                    function handleContactPageForm(e) {
-                        e.preventDefault();
-                        const nome = document.getElementById('fc-nome').value;
-                        const telefono = document.getElementById('fc-telefono').value;
-                        const email = document.getElementById('fc-email').value;
-                        const zona = document.getElementById('fc-zona').value;
-                        const dettagli = document.getElementById('fc-dettagli').value;
-                        
-                        const subject = encodeURIComponent(`Richiesta Preventivo Contatti - ${nome}`);
-                        const body = encodeURIComponent(`NOME: ${nome}\nTELEFONO: ${telefono}\nEMAIL: ${email}\nCOMUNE/ZONA: ${zona}\n\nDETTAGLI LAVORO:\n${dettagli}`);
-                        
-                        window.location.href = `mailto:pdimbiancatura@gmail.com?subject=${subject}&body=${body}`;
-                    }
-                </script>
+<script defer src="/js/preventivo-v2.js"></script>
 </div>
 </div>
 </main>
